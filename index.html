@@ -1,0 +1,648 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monitor electoral | Pujilí</title><style>
+:root{--navy:#15304a;--muted:#607185;--line:#dce4ec;--bg:#f0f4f8;--ink:#172b3c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--navy);color:white;padding:26px 20px 30px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.wrap{max-width:1000px;margin:auto}h1{font-size:clamp(26px,4vw,39px);line-height:1.12;letter-spacing:-1.2px;margin:5px 0}h2{font-size:19px;letter-spacing:-.35px;margin:0 0 6px}p{margin:5px 0}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700;color:#b8cde2}.status{border:1px solid #7892aa;padding:8px 12px;border-radius:6px;font-size:12px;max-width:260px}main{padding:18px 16px 36px}.filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;padding:14px 0 18px}label{font-size:12px;font-weight:650;color:var(--muted);display:block}select,button{font:inherit;background:white;color:var(--ink);border:1px solid #b8c8d6;border-radius:7px;padding:9px 12px;cursor:pointer}select{min-width:160px}button:hover{background:#e8eff6}input{accent-color:#215c8e}.check{display:flex;gap:8px;align-items:center;padding-bottom:10px;font-size:14px;color:var(--ink)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.panel,.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}.metric{padding:15px}.metric span{font-size:12px;color:var(--muted);font-weight:650}.metric strong{display:block;font-size:clamp(23px,4vw,33px);font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.2;margin-top:5px}.metric small,.sub{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);gap:12px;margin-top:12px}.candidate{padding:13px 0;border-bottom:1px solid #edf0f3;cursor:pointer}.candidate:last-child{border:0}.candidate:focus-visible{outline:2px solid #3774ae}.c-top{display:flex;gap:10px;align-items:center}.rank{font-size:12px;color:var(--muted);width:18px}.name{flex:1;min-width:0;font-weight:700}.name small{display:block;color:var(--muted);font-weight:400;font-size:12px}.pct{font-size:22px;font-weight:750;white-space:nowrap;letter-spacing:-.5px}.track{height:11px;border-radius:5px;background:#e9eff5;margin-top:9px;overflow:hidden}.bar{height:100%;border-radius:5px;transition:width .28s}.notice{border-left:3px solid #a97025;background:#fff9ed;padding:10px 14px;font-size:13px;margin:12px 0;border-radius:4px;color:#694c23}.pie{height:180px;width:180px;border-radius:50%;margin:15px auto;display:grid;place-items:center}.pie .center{height:126px;width:126px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}.center strong{font-size:25px}.legend{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:9px 0}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:7px}.stats{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.stats div{display:flex;justify-content:space-between;margin:8px 0}.section{margin-top:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e5ebf1;padding:10px}th{background:#f1f5f9;color:var(--muted);font-size:12px}td:first-child,th:first-child{text-align:left}details summary{cursor:pointer;font-weight:700}footer{margin-top:18px;color:var(--muted);font-size:12px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.detail{font-size:13px;background:#f2f6fa;border-radius:7px;padding:10px;margin-top:12px}.hidden{display:none} @media(max-width:690px){.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.panel{padding:15px}.pct{font-size:20px}.filters>div{flex:1}select{width:100%}.check{width:100%}}
+.credits{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;text-align:center;font-size:13px;color:var(--navy)}
+</style></head><body><header><div class="wrap"><div><div class="kicker">Cotopaxi / Elecciones seccionales 2027</div><h1>Alcaldía de Pujilí</h1><p>Resultados parciales por actas recibidas</p></div><div class="status">CONTEO INDEPENDIENTE · NO OFICIAL<br><span id="date">Corte: 29/11/2026</span></div></div></header><main class="wrap"><div class="filters"><div><label for="parroquia">Parroquia</label><select id="parroquia"><option value="">Todas las disponibles</option></select></div><div><label for="sexo">Junta</label><select id="sexo"><option value="">Todas</option><option value="F">Femenina</option><option value="M">Masculina</option></select></div><label class="check"><input id="provisional" type="checkbox" checked> Incluir actas observadas (provisional)</label></div><section class="cards" id="metrics" aria-live="polite"></section><div class="layout"><section class="panel"><h2>Votación por candidatura</h2><p class="sub">Porcentaje sobre votos válidos · Selecciona un candidato para ver el desglose.</p><div id="ranking"></div><div class="detail hidden" id="detail"></div></section><section class="panel"><h2>Composición de sufragantes</h2><p class="sub">Incluye las papeletas faltantes registradas y las diferencias sin asignar.</p><div id="pie" class="pie"><div class="center"><strong id="pieTotal"></strong><span class="sub">sufragantes</span></div></div><div id="legend"></div><div class="stats" id="stats"></div></section></div><section class="panel section"><h2>Resultados por parroquia</h2><p class="sub">Votos válidos y cobertura de los documentos recibidos, según filtros.</p><div class="scroll" id="parishTable"></div></section><section class="panel section"><details><summary>Consultar actas y observaciones</summary><p class="sub">Páginas de los documentos originales. No se publican firmas ni cédulas.</p><div class="scroll" id="actTable"></div></details></section><footer><p class="credits">Desarrollado por <strong>Erik Valenzuela y Josue Valenzuela</strong></p></footer></main><script id="initial" type="application/json">{
+  "canton": "Pujilí",
+  "fecha_actas": "2026-11-29",
+  "actualizado": "2026-11-29",
+  "fuente": "Actas de Pujilí, Zumbahua y Angamarca (27 actas únicas)",
+  "candidatos": [
+    {
+      "nombre": "Kaya Chiguano",
+      "lista": "1"
+    },
+    {
+      "nombre": "Jorge Veloz",
+      "lista": "3-12-18"
+    },
+    {
+      "nombre": "María Tonato",
+      "lista": "6"
+    },
+    {
+      "nombre": "Lisbeth Gallo",
+      "lista": "7"
+    },
+    {
+      "nombre": "Livia Cabrera Molina",
+      "lista": "17"
+    },
+    {
+      "nombre": "Fernando Matute",
+      "lista": "20-21-23"
+    }
+  ],
+  "actas": [
+    {
+      "acta": 14354,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 42,
+      "sexo": "M",
+      "sufragantes": 274,
+      "blancos": 13,
+      "nulos": 9,
+      "votos": [
+        21,
+        60,
+        3,
+        2,
+        88,
+        77
+      ],
+      "faltantes": 1,
+      "pagina": 1,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14351,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 39,
+      "sexo": "M",
+      "sufragantes": 284,
+      "blancos": 12,
+      "nulos": 21,
+      "votos": [
+        46,
+        62,
+        2,
+        2,
+        79,
+        60
+      ],
+      "faltantes": 0,
+      "pagina": 3,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14298,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 38,
+      "sexo": "F",
+      "sufragantes": 295,
+      "blancos": 8,
+      "nulos": 23,
+      "votos": [
+        20,
+        52,
+        3,
+        1,
+        135,
+        53
+      ],
+      "faltantes": 0,
+      "pagina": 5,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14350,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 38,
+      "sexo": "M",
+      "sufragantes": 295,
+      "blancos": 10,
+      "nulos": 18,
+      "votos": [
+        25,
+        59,
+        4,
+        5,
+        99,
+        75
+      ],
+      "faltantes": 0,
+      "pagina": 7,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14297,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 37,
+      "sexo": "F",
+      "sufragantes": 307,
+      "blancos": 5,
+      "nulos": 32,
+      "votos": [
+        41,
+        51,
+        6,
+        7,
+        112,
+        53
+      ],
+      "faltantes": 0,
+      "pagina": 9,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14296,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 36,
+      "sexo": "F",
+      "sufragantes": 321,
+      "blancos": 18,
+      "nulos": 24,
+      "votos": [
+        34,
+        51,
+        2,
+        3,
+        122,
+        67
+      ],
+      "faltantes": 0,
+      "pagina": 11,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14240,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 18,
+      "sexo": "F",
+      "sufragantes": 69,
+      "blancos": 15,
+      "nulos": 7,
+      "votos": [
+        32,
+        7,
+        1,
+        0,
+        2,
+        5
+      ],
+      "faltantes": 0,
+      "pagina": 13,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14239,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 17,
+      "sexo": "F",
+      "sufragantes": 315,
+      "blancos": 84,
+      "nulos": 27,
+      "votos": [
+        103,
+        31,
+        7,
+        2,
+        27,
+        34
+      ],
+      "faltantes": 0,
+      "pagina": 15,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14256,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 16,
+      "sexo": "M",
+      "sufragantes": 112,
+      "blancos": 16,
+      "nulos": 8,
+      "votos": [
+        46,
+        14,
+        2,
+        0,
+        5,
+        20
+      ],
+      "faltantes": 1,
+      "pagina": 17,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14238,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 16,
+      "sexo": "F",
+      "sufragantes": 320,
+      "blancos": 57,
+      "nulos": 20,
+      "votos": [
+        90,
+        41,
+        9,
+        2,
+        37,
+        64
+      ],
+      "faltantes": 0,
+      "pagina": 19,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14255,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 15,
+      "sexo": "M",
+      "sufragantes": 299,
+      "blancos": 48,
+      "nulos": 39,
+      "votos": [
+        88,
+        27,
+        5,
+        4,
+        16,
+        72
+      ],
+      "faltantes": 0,
+      "pagina": 21,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14237,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 15,
+      "sexo": "F",
+      "sufragantes": 318,
+      "blancos": 65,
+      "nulos": 28,
+      "votos": [
+        116,
+        34,
+        3,
+        4,
+        20,
+        48
+      ],
+      "faltantes": 0,
+      "pagina": 23,
+      "observacion": "Jorge Veloz: 34 en cifras, 38 en letras. Se conserva 34 como lectura provisional; coincide con el total.",
+      "estado": "revision"
+    },
+    {
+      "acta": 14254,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 14,
+      "sexo": "M",
+      "sufragantes": 304,
+      "blancos": 66,
+      "nulos": 22,
+      "votos": [
+        77,
+        38,
+        2,
+        4,
+        17,
+        78
+      ],
+      "faltantes": 0,
+      "pagina": 25,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14259,
+      "parroquia": "Zumbahua",
+      "zona": "Tigua Wanapampa",
+      "junta": 1,
+      "sexo": "F",
+      "sufragantes": 57,
+      "blancos": 22,
+      "nulos": 7,
+      "votos": [
+        6,
+        6,
+        3,
+        0,
+        7,
+        6
+      ],
+      "faltantes": 0,
+      "pagina": 27,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14260,
+      "parroquia": "Zumbahua",
+      "zona": "Tigua Wanapampa",
+      "junta": 1,
+      "sexo": "M",
+      "sufragantes": 47,
+      "blancos": 13,
+      "nulos": 6,
+      "votos": [
+        4,
+        7,
+        0,
+        1,
+        7,
+        9
+      ],
+      "faltantes": 0,
+      "pagina": 29,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14281,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 21,
+      "sexo": "F",
+      "sufragantes": 307,
+      "blancos": 7,
+      "nulos": 29,
+      "votos": [
+        17,
+        61,
+        1,
+        8,
+        122,
+        61
+      ],
+      "faltantes": 1,
+      "pagina": 31,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14332,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 20,
+      "sexo": "M",
+      "sufragantes": 289,
+      "blancos": 7,
+      "nulos": 24,
+      "votos": [
+        12,
+        71,
+        0,
+        7,
+        114,
+        54
+      ],
+      "faltantes": 0,
+      "pagina": 33,
+      "observacion": "Kaya Chiguano: cifra con trazo corregido; se lee 12 en letras y concilia con el total.",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14280,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 20,
+      "sexo": "F",
+      "sufragantes": 306,
+      "blancos": 5,
+      "nulos": 29,
+      "votos": [
+        13,
+        60,
+        0,
+        3,
+        135,
+        61
+      ],
+      "faltantes": 0,
+      "pagina": 35,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14279,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 19,
+      "sexo": "F",
+      "sufragantes": 316,
+      "blancos": 9,
+      "nulos": 38,
+      "votos": [
+        25,
+        44,
+        6,
+        4,
+        133,
+        57
+      ],
+      "faltantes": 0,
+      "pagina": 37,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14295,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 35,
+      "sexo": "F",
+      "sufragantes": 287,
+      "blancos": 4,
+      "nulos": 19,
+      "votos": [
+        20,
+        46,
+        2,
+        8,
+        145,
+        43
+      ],
+      "faltantes": 0,
+      "pagina": 39,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14294,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 34,
+      "sexo": "F",
+      "sufragantes": 305,
+      "blancos": 15,
+      "nulos": 22,
+      "votos": [
+        13,
+        50,
+        1,
+        10,
+        142,
+        52
+      ],
+      "faltantes": 0,
+      "pagina": 41,
+      "observacion": "Livia Cabrera Molina: 142 en cifras; el texto en letras parece indicar 152. Se conserva provisionalmente 142, que concilia con el total.",
+      "estado": "revision"
+    },
+    {
+      "acta": 14283,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 23,
+      "sexo": "F",
+      "sufragantes": 317,
+      "blancos": 6,
+      "nulos": 30,
+      "votos": [
+        29,
+        51,
+        0,
+        6,
+        132,
+        63
+      ],
+      "faltantes": 0,
+      "pagina": 43,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14334,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 22,
+      "sexo": "M",
+      "sufragantes": 268,
+      "blancos": 9,
+      "nulos": 17,
+      "votos": [
+        15,
+        59,
+        2,
+        3,
+        94,
+        69
+      ],
+      "faltantes": 0,
+      "pagina": 45,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14282,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 22,
+      "sexo": "F",
+      "sufragantes": 299,
+      "blancos": 6,
+      "nulos": 21,
+      "votos": [
+        10,
+        69,
+        3,
+        9,
+        126,
+        55
+      ],
+      "faltantes": 0,
+      "pagina": 47,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14333,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 21,
+      "sexo": "M",
+      "sufragantes": 310,
+      "blancos": 17,
+      "nulos": 35,
+      "votos": [
+        22,
+        62,
+        5,
+        14,
+        98,
+        57
+      ],
+      "faltantes": 0,
+      "pagina": 49,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14173,
+      "parroquia": "Angamarca",
+      "zona": "Pigua-Quindigua",
+      "junta": 1,
+      "sexo": "F",
+      "sufragantes": 140,
+      "blancos": 30,
+      "nulos": 16,
+      "votos": [
+        38,
+        14,
+        1,
+        2,
+        11,
+        28
+      ],
+      "faltantes": 0,
+      "pagina": 1,
+      "observacion": "",
+      "estado": "conciliada",
+      "archivo": "ALCALDE_COTOPAXI_PUJILI_ANGAMARCA_PIGUA-QUINDIGUA_1F_v1.pdf"
+    },
+    {
+      "acta": 14174,
+      "parroquia": "Angamarca",
+      "zona": "Pigua-Quindigua",
+      "junta": 1,
+      "sexo": "M",
+      "sufragantes": 126,
+      "blancos": 15,
+      "nulos": 9,
+      "votos": [
+        29,
+        23,
+        1,
+        0,
+        12,
+        36
+      ],
+      "faltantes": 0,
+      "pagina": 1,
+      "observacion": "La suma de votos válidos, blancos y nulos es 125 frente a 126 sufragantes. El campo de papeletas faltantes está en blanco. Diferencia de 1 sin asignar.",
+      "estado": "revision",
+      "archivo": "ALCALDE_COTOPAXI_PUJILI_ANGAMARCA_PIGUA-QUINDIGUA_1M_v1.pdf"
+    }
+  ],
+  "version": 3
+}</script><script>
+let data=JSON.parse(document.getElementById('initial').textContent),selected=null;
+const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('es-EC').format(n),pct=(v,t)=>t?(100*v/t).toFixed(2).replace('.',',')+' %':'—',colors=['#4378ad','#c17a37','#7b6aab','#b26e91','#24877f','#607b9a'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sum(rows){let v=data.candidatos.map((_,i)=>rows.reduce((a,r)=>a+r.votos[i],0));return {v,valid:v.reduce((a,b)=>a+b,0),...Object.fromEntries(['sufragantes','blancos','nulos','faltantes'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))}}
+function init(){let val=$('parroquia').value;$('parroquia').innerHTML='<option value="">Todas las disponibles</option>'+[...new Set(data.actas.map(r=>r.parroquia))].sort().map(p=>`<option>${esc(p)}</option>`).join('');if([...$('parroquia').options].some(o=>o.value===val))$('parroquia').value=val;$('date').textContent='Corte: '+data.actualizado.split('-').reverse().join('/');render()}
+function render(){let base=data.actas.filter(r=>(!$('parroquia').value||r.parroquia===$('parroquia').value)&&(!$('sexo').value||r.sexo===$('sexo').value)),obs=base.filter(r=>r.estado==='revision'),rows=base.filter(r=>$('provisional').checked||r.estado!=='revision'),s=sum(rows),rank=data.candidatos.map((c,i)=>({...c,i,v:s.v[i]})).sort((a,b)=>b.v-a.v),confirmed=base.length-obs.length;
+$('metrics').innerHTML=[['Actas contabilizadas',rows.length,`${base.length} recibidas · ${confirmed} conciliadas`],['Sufragantes',s.sufragantes,'Según actas incluidas'],['Votos válidos',s.valid,'Base de porcentajes'],['Votos blancos y nulos',s.blancos+s.nulos,`${fmt(s.blancos)} blancos · ${fmt(s.nulos)} nulos`]].map(([k,v,x])=>`<div class="metric"><span>${k}</span><strong>${fmt(v)}</strong><small>${x}</small></div>`).join('');
+$('ranking').innerHTML=rank.map((c,i)=>`<div class="candidate" role="button" tabindex="0" data-id="${c.i}" aria-label="Ver desglose de ${esc(c.nombre)}"><div class="c-top"><span class="rank">${i+1}</span><div class="name">${esc(c.nombre)}<small>Lista ${esc(c.lista)} · ${fmt(c.v)} votos</small></div><div class="pct">${pct(c.v,s.valid)}</div></div><div class="track"><div class="bar" style="width:${s.valid?100*c.v/s.valid:0}%;background:${colors[c.i%colors.length]}"></div></div></div>`).join('');
+const parts=[['Válidos',s.valid,'#24877f'],['Blancos',s.blancos,'#a7b9ca'],['Nulos',s.nulos,'#b88c55'],['Faltantes',s.faltantes,'#697687']];const diferencia=s.sufragantes-s.valid-s.blancos-s.nulos-s.faltantes;if(diferencia>0)parts.push(['Sin asignar',diferencia,'#c4a5a5']);let start=0;const stops=parts.map(([_,v,c])=>{let end=start+(s.sufragantes?100*v/s.sufragantes:0),str=`${c} ${start}% ${end}%`;start=end;return str});$('pie').style.background=s.sufragantes?'conic-gradient('+stops.join(',')+')':'#e9eff5';$('pieTotal').textContent=fmt(s.sufragantes);$('legend').innerHTML=parts.map(([n,v,c])=>`<div class="legend"><span><i class="dot" style="background:${c}"></i>${n}</span><strong>${fmt(v)} · ${pct(v,s.sufragantes)}</strong></div>`).join('');$('stats').innerHTML=`<div><span>Diferencia entre 1.º y 2.º</span><strong>${s.valid?fmt(rank[0].v-rank[1].v)+' votos':'—'}</strong></div><div><span>Brecha porcentual</span><strong>${s.valid?(100*(rank[0].v-rank[1].v)/s.valid).toFixed(2).replace('.',',')+' pp':'—'}</strong></div>`;
+let parishes=[...new Set(base.map(r=>r.parroquia))].sort();$('parishTable').innerHTML='<table><thead><tr><th>Parroquia</th><th>Actas incluidas</th><th>Válidos</th>'+data.candidatos.map(c=>`<th>${esc(c.nombre)}</th>`).join('')+'</tr></thead><tbody>'+parishes.map(p=>{let r=rows.filter(r=>r.parroquia===p),a=sum(r);return `<tr><td>${esc(p)}</td><td>${r.length}/${base.filter(r=>r.parroquia===p).length}</td><td>${fmt(a.valid)}</td>${a.v.map(v=>`<td>${fmt(v)} (${pct(v,a.valid)})</td>`).join('')}</tr>`}).join('')+'</tbody></table>';
+$('actTable').innerHTML='<table><thead><tr><th>Acta</th><th>Parroquia</th><th>Zona</th><th>Junta</th><th>Sufragantes</th><th>Blancos</th><th>Nulos</th>'+data.candidatos.map(c=>`<th>${esc(c.nombre)}</th>`).join('')+'<th>Faltantes</th><th>Página</th><th>Estado</th></tr></thead><tbody>'+base.map(r=>`<tr><td>${r.acta}</td><td>${esc(r.parroquia)}</td><td>${esc(r.zona)}</td><td>${String(r.junta).padStart(4,'0')}${r.sexo}</td><td>${r.sufragantes}</td><td>${r.blancos}</td><td>${r.nulos}</td>${r.votos.map(v=>`<td>${v}</td>`).join('')}<td>${r.faltantes}</td><td title="${esc(r.archivo||'PDF consolidado')}">${r.pagina}</td><td title="${esc(r.observacion)}">${r.estado==='revision'?($('provisional').checked?'Provisional':'Excluida'):'Conciliada'}${r.faltantes?' · faltante':''}</td></tr>`).join('')+'</tbody></table>';
+function detail(){let d=$('detail');d.classList.toggle('hidden',selected===null);if(selected!==null){let c=data.candidatos[selected];d.innerHTML=`<strong>${esc(c.nombre)}</strong> · desglose por parroquia<br>`+parishes.map(p=>{let a=sum(rows.filter(r=>r.parroquia===p));return `${esc(p)}: ${fmt(a.v[selected])} votos (${pct(a.v[selected],a.valid)})`}).join('<br>')+'<br><button id="closeDetail" style="margin-top:8px;padding:4px 8px;font-size:12px">Cerrar</button>';$('closeDetail').onclick=()=>{selected=null;detail()}}}detail();document.querySelectorAll('.candidate').forEach(el=>{let fn=()=>{selected=+el.dataset.id;detail()};el.onclick=fn;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}});}
+['parroquia','sexo','provisional'].forEach(k=>$(k).addEventListener('change',render));init();if(location.protocol==='http:'||location.protocol==='https:'){fetch('./resultados.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No disponible');return r.json()}).then(d=>{if(!Array.isArray(d.actas)||!Array.isArray(d.candidatos)||!d.actualizado||(d.version||0)<(data.version||0))throw Error('Datos inválidos');data=d;selected=null;init()}).catch(err=>{console.warn('No se pudo actualizar el JSON; se conservan los datos integrados.',err)})}
+</script></body></html>
