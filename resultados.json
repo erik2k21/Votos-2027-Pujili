@@ -1,0 +1,585 @@
+{
+  "canton": "Pujilí",
+  "fecha_actas": "2026-11-29",
+  "actualizado": "2026-11-29",
+  "fuente": "ilovepdf_merged (1).pdf · 50 páginas · 25 actas únicas",
+  "candidatos": [
+    {
+      "nombre": "Kaya Chiguano",
+      "lista": "1"
+    },
+    {
+      "nombre": "Jorge Veloz",
+      "lista": "3-12-18"
+    },
+    {
+      "nombre": "María Tonato",
+      "lista": "6"
+    },
+    {
+      "nombre": "Lisbeth Gallo",
+      "lista": "7"
+    },
+    {
+      "nombre": "Livia Cabrera Molina",
+      "lista": "17"
+    },
+    {
+      "nombre": "Fernando Matute",
+      "lista": "20-21-23"
+    }
+  ],
+  "actas": [
+    {
+      "acta": 14354,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 42,
+      "sexo": "M",
+      "sufragantes": 274,
+      "blancos": 13,
+      "nulos": 9,
+      "votos": [
+        21,
+        60,
+        3,
+        2,
+        88,
+        77
+      ],
+      "faltantes": 1,
+      "pagina": 1,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14351,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 39,
+      "sexo": "M",
+      "sufragantes": 284,
+      "blancos": 12,
+      "nulos": 21,
+      "votos": [
+        46,
+        62,
+        2,
+        2,
+        79,
+        60
+      ],
+      "faltantes": 0,
+      "pagina": 3,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14298,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 38,
+      "sexo": "F",
+      "sufragantes": 295,
+      "blancos": 8,
+      "nulos": 23,
+      "votos": [
+        20,
+        52,
+        3,
+        1,
+        135,
+        53
+      ],
+      "faltantes": 0,
+      "pagina": 5,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14350,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 38,
+      "sexo": "M",
+      "sufragantes": 295,
+      "blancos": 10,
+      "nulos": 18,
+      "votos": [
+        25,
+        59,
+        4,
+        5,
+        99,
+        75
+      ],
+      "faltantes": 0,
+      "pagina": 7,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14297,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 37,
+      "sexo": "F",
+      "sufragantes": 307,
+      "blancos": 5,
+      "nulos": 32,
+      "votos": [
+        41,
+        51,
+        6,
+        7,
+        112,
+        53
+      ],
+      "faltantes": 0,
+      "pagina": 9,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14296,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 36,
+      "sexo": "F",
+      "sufragantes": 321,
+      "blancos": 18,
+      "nulos": 24,
+      "votos": [
+        34,
+        51,
+        2,
+        3,
+        122,
+        67
+      ],
+      "faltantes": 0,
+      "pagina": 11,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14240,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 18,
+      "sexo": "F",
+      "sufragantes": 69,
+      "blancos": 15,
+      "nulos": 7,
+      "votos": [
+        32,
+        7,
+        1,
+        0,
+        2,
+        5
+      ],
+      "faltantes": 0,
+      "pagina": 13,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14239,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 17,
+      "sexo": "F",
+      "sufragantes": 315,
+      "blancos": 84,
+      "nulos": 27,
+      "votos": [
+        103,
+        31,
+        7,
+        2,
+        27,
+        34
+      ],
+      "faltantes": 0,
+      "pagina": 15,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14256,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 16,
+      "sexo": "M",
+      "sufragantes": 112,
+      "blancos": 16,
+      "nulos": 8,
+      "votos": [
+        46,
+        14,
+        2,
+        0,
+        5,
+        20
+      ],
+      "faltantes": 1,
+      "pagina": 17,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14238,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 16,
+      "sexo": "F",
+      "sufragantes": 320,
+      "blancos": 57,
+      "nulos": 20,
+      "votos": [
+        90,
+        41,
+        9,
+        2,
+        37,
+        64
+      ],
+      "faltantes": 0,
+      "pagina": 19,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14255,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 15,
+      "sexo": "M",
+      "sufragantes": 299,
+      "blancos": 48,
+      "nulos": 39,
+      "votos": [
+        88,
+        27,
+        5,
+        4,
+        16,
+        72
+      ],
+      "faltantes": 0,
+      "pagina": 21,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14237,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 15,
+      "sexo": "F",
+      "sufragantes": 318,
+      "blancos": 65,
+      "nulos": 28,
+      "votos": [
+        116,
+        34,
+        3,
+        4,
+        20,
+        48
+      ],
+      "faltantes": 0,
+      "pagina": 23,
+      "observacion": "Jorge Veloz: 34 en cifras, 38 en letras. Se conserva 34 como lectura provisional; coincide con el total.",
+      "estado": "revision"
+    },
+    {
+      "acta": 14254,
+      "parroquia": "Zumbahua",
+      "zona": "Zumbahua",
+      "junta": 14,
+      "sexo": "M",
+      "sufragantes": 304,
+      "blancos": 66,
+      "nulos": 22,
+      "votos": [
+        77,
+        38,
+        2,
+        4,
+        17,
+        78
+      ],
+      "faltantes": 0,
+      "pagina": 25,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14259,
+      "parroquia": "Zumbahua",
+      "zona": "Tigua Wanapampa",
+      "junta": 1,
+      "sexo": "F",
+      "sufragantes": 57,
+      "blancos": 22,
+      "nulos": 7,
+      "votos": [
+        6,
+        6,
+        3,
+        0,
+        7,
+        6
+      ],
+      "faltantes": 0,
+      "pagina": 27,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14260,
+      "parroquia": "Zumbahua",
+      "zona": "Tigua Wanapampa",
+      "junta": 1,
+      "sexo": "M",
+      "sufragantes": 47,
+      "blancos": 13,
+      "nulos": 6,
+      "votos": [
+        4,
+        7,
+        0,
+        1,
+        7,
+        9
+      ],
+      "faltantes": 0,
+      "pagina": 29,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14281,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 21,
+      "sexo": "F",
+      "sufragantes": 307,
+      "blancos": 7,
+      "nulos": 29,
+      "votos": [
+        17,
+        61,
+        1,
+        8,
+        122,
+        61
+      ],
+      "faltantes": 1,
+      "pagina": 31,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14332,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 20,
+      "sexo": "M",
+      "sufragantes": 289,
+      "blancos": 7,
+      "nulos": 24,
+      "votos": [
+        12,
+        71,
+        0,
+        7,
+        114,
+        54
+      ],
+      "faltantes": 0,
+      "pagina": 33,
+      "observacion": "Kaya Chiguano: cifra con trazo corregido; se lee 12 en letras y concilia con el total.",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14280,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 20,
+      "sexo": "F",
+      "sufragantes": 306,
+      "blancos": 5,
+      "nulos": 29,
+      "votos": [
+        13,
+        60,
+        0,
+        3,
+        135,
+        61
+      ],
+      "faltantes": 0,
+      "pagina": 35,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14279,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 19,
+      "sexo": "F",
+      "sufragantes": 316,
+      "blancos": 9,
+      "nulos": 38,
+      "votos": [
+        25,
+        44,
+        6,
+        4,
+        133,
+        57
+      ],
+      "faltantes": 0,
+      "pagina": 37,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14295,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 35,
+      "sexo": "F",
+      "sufragantes": 287,
+      "blancos": 4,
+      "nulos": 19,
+      "votos": [
+        20,
+        46,
+        2,
+        8,
+        145,
+        43
+      ],
+      "faltantes": 0,
+      "pagina": 39,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14294,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 34,
+      "sexo": "F",
+      "sufragantes": 305,
+      "blancos": 15,
+      "nulos": 22,
+      "votos": [
+        13,
+        50,
+        1,
+        10,
+        142,
+        52
+      ],
+      "faltantes": 0,
+      "pagina": 41,
+      "observacion": "Livia Cabrera Molina: 142 en cifras; el texto en letras parece indicar 152. Se conserva provisionalmente 142, que concilia con el total.",
+      "estado": "revision"
+    },
+    {
+      "acta": 14283,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 23,
+      "sexo": "F",
+      "sufragantes": 317,
+      "blancos": 6,
+      "nulos": 30,
+      "votos": [
+        29,
+        51,
+        0,
+        6,
+        132,
+        63
+      ],
+      "faltantes": 0,
+      "pagina": 43,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14334,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 22,
+      "sexo": "M",
+      "sufragantes": 268,
+      "blancos": 9,
+      "nulos": 17,
+      "votos": [
+        15,
+        59,
+        2,
+        3,
+        94,
+        69
+      ],
+      "faltantes": 0,
+      "pagina": 45,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14282,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 22,
+      "sexo": "F",
+      "sufragantes": 299,
+      "blancos": 6,
+      "nulos": 21,
+      "votos": [
+        10,
+        69,
+        3,
+        9,
+        126,
+        55
+      ],
+      "faltantes": 0,
+      "pagina": 47,
+      "observacion": "",
+      "estado": "conciliada"
+    },
+    {
+      "acta": 14333,
+      "parroquia": "Pujilí",
+      "zona": "Pujilí",
+      "junta": 21,
+      "sexo": "M",
+      "sufragantes": 310,
+      "blancos": 17,
+      "nulos": 35,
+      "votos": [
+        22,
+        62,
+        5,
+        14,
+        98,
+        57
+      ],
+      "faltantes": 0,
+      "pagina": 49,
+      "observacion": "",
+      "estado": "conciliada"
+    }
+  ],
+  "version": 2
+}
